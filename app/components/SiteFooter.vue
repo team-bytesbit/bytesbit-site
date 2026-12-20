@@ -49,12 +49,15 @@ const year = new Date().getFullYear()
       </div>
 
       <div
-        class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs tracking-widest text-gray-text uppercase"
+        class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs tracking-widest text-gray-text uppercase"
       >
-        <div>
-          <span class="text-primary font-bold">BIT BYTES</span>
-          <span class="mx-2 text-white/20">|</span>
-          <span>© {{ year }} {{ team.domain }}. ALL RIGHTS RESERVED.</span>
+        <div class="flex items-center gap-3">
+          <img src="/logo.svg" alt="Bit Bytes" width="24" height="24" class="h-6 w-6 shrink-0" />
+          <span>
+            <span class="text-primary font-bold">BIT BYTES</span>
+            <span class="mx-2 text-white/20">|</span>
+            <span>© {{ year }} {{ team.domain }}. ALL RIGHTS RESERVED.</span>
+          </span>
         </div>
         <div class="font-mono text-[11px] text-white/40">
           {{ team.country }} · {{ team.timezone }}

@@ -31,11 +31,14 @@ watch(
 <template>
   <nav class="fixed top-0 left-0 w-full z-50 bg-black/85 backdrop-blur-sm border-b border-white/10">
     <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-      <NuxtLink
-        to="/"
-        class="text-xl font-bold tracking-wider text-primary hover:text-white transition-colors duration-200"
-      >
-        BIT BYTES
+      <NuxtLink to="/" class="flex items-center gap-3 group" aria-label="Bit Bytes Home">
+        <img src="/logo.svg" alt="Bit Bytes Logo" width="32" height="32" class="h-8 w-8 shrink-0" />
+        <span
+          translate="no"
+          class="text-lg font-bold tracking-wider text-foreground group-hover:text-primary transition-colors duration-200"
+        >
+          BIT <span class="text-primary">BYTES</span>
+        </span>
       </NuxtLink>
 
       <div class="hidden md:flex items-center gap-7">

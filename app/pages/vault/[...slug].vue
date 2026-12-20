@@ -93,8 +93,12 @@ watch(slugParam, loadData, { immediate: true })
       </div>
     </div>
 
-    <div v-if="loading" class="py-16 font-mono text-xs tracking-widest uppercase text-gray-text">
-      Decrypting & fetching note from private R2 bucket...
+    <div
+      v-if="loading"
+      aria-live="polite"
+      class="py-16 font-mono text-xs tracking-widest uppercase text-gray-text"
+    >
+      Fetching note from private R2 bucket…
     </div>
 
     <div

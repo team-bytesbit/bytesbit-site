@@ -12,16 +12,20 @@ export default <Partial<Config>>{
       },
       colors: {
         background: '#000000',
-        foreground: '#ffffff',
+        foreground: '#f5f5f4',
         primary: {
-          DEFAULT: '#ff0000',
-          dark: '#cc0000'
+          DEFAULT: '#ff1e27',
+          dark: '#b80f18'
         },
-        surface: '#0a0a0a',
+        wine: '#4b1d21',
+        surface: '#0a0a0c',
         gray: {
-          DEFAULT: '#1a1a1a',
-          light: '#2a2a2a',
-          text: '#888888'
+          DEFAULT: '#16161a',
+          light: '#26262b',
+          text: '#8e8e93'
+        },
+        status: {
+          live: '#22c55e'
         }
       }
     }

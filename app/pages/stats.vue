@@ -61,10 +61,10 @@ const currentRating = computed(() => data.value?.team?.rating?.[currentYear] || 
         <div class="text-[11px] font-mono tracking-[0.2em] uppercase text-gray-text">
           Overall Rating Points ({{ currentYear }})
         </div>
-        <div class="mt-4 font-mono text-4xl font-bold text-primary">
+        <div class="mt-4 font-mono tabular-nums text-4xl font-bold text-primary">
           {{
             pending
-              ? '...'
+              ? '…'
               : typeof currentRating?.rating_points === 'number'
                 ? currentRating.rating_points.toFixed(3)
                 : '0.000'

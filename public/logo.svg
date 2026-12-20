@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Bit Bytes Logo Mark">
+  <rect width="64" height="64" fill="#000000"/>
+  <rect x="2" y="2" width="60" height="60" stroke="#FF1E27" stroke-width="2"/>
+  <!-- Upper-left and lower-right tactical corner ticks -->
+  <path d="M2 14V2H14" stroke="#F5F5F4" stroke-width="2.5"/>
+  <path d="M62 50V62H50" stroke="#F5F5F4" stroke-width="2.5"/>
+  <!-- Dual-Bit Geometric Monogram (BB) -->
+  <path d="M18 16H34C38.4 16 42 19.1 42 23C42 26.9 38.4 30 34 30H18V16Z" fill="#FF1E27"/>
+  <path d="M18 33H37C41.9 33 46 36.6 46 41C46 45.4 41.9 49 37 49H18V33Z" fill="#F5F5F4"/>
+  <!-- Internal bit cutouts -->
+  <rect x="25" y="21" width="9" height="4" fill="#000000"/>
+  <rect x="25" y="38.5" width="12" height="5" fill="#000000"/>
+  <!-- Single live bit pixel -->
+  <rect x="46" y="16" width="6" height="6" fill="#F5F5F4"/>
+</svg>

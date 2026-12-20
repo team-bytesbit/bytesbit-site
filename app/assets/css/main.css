@@ -4,18 +4,21 @@
 
 :root {
   --background: #000000;
-  --foreground: #ffffff;
-  --primary: #ff0000;
-  --primary-dark: #cc0000;
-  --surface: #0a0a0a;
-  --gray: #1a1a1a;
-  --gray-light: #2a2a2a;
-  --gray-text: #888888;
+  --foreground: #f5f5f4;
+  --primary: #ff1e27;
+  --primary-dark: #b80f18;
+  --wine: #4b1d21;
+  --surface: #0a0a0c;
+  --gray: #16161a;
+  --gray-light: #26262b;
+  --gray-text: #8e8e93;
+  --status-live: #22c55e;
   --ease-out-sharp: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @layer base {
   html {
+    color-scheme: dark;
     background-color: var(--background);
     color: var(--foreground);
     scroll-behavior: smooth;
@@ -26,6 +29,16 @@
     font-family: 'Space Grotesk', 'Hind Siliguri', system-ui, sans-serif;
     background-color: var(--background);
     color: var(--foreground);
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 
   code,
@@ -48,13 +61,17 @@
   background-size: 60px 60px;
 }
 
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 .bg-crt-scanlines {
   background-image: repeating-linear-gradient(
     0deg,
     transparent,
     transparent 2px,
-    rgba(255, 0, 0, 0.05) 2px,
-    rgba(255, 0, 0, 0.05) 4px
+    rgba(255, 30, 39, 0.055) 2px,
+    rgba(255, 30, 39, 0.055) 4px
   );
 }
 

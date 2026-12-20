@@ -11,6 +11,7 @@ node_modules
 .dev.vars
 shared/data/generated/
 .content-sync/
+.data/
 
 # Env & logs
 .env
@@ -30,3 +31,7 @@ infra/terraform/terraform.tfvars
 Thumbs.db
 .vscode/
 .idea/
+
+
+# AI agent skills
+.agents/

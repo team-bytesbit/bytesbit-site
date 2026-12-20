@@ -85,6 +85,24 @@ useHead({
               publicly.
             </p>
           </div>
+
+          <div class="pt-4 border-t border-white/10 flex items-center gap-4">
+            <img
+              src="/images/mascot.jpg"
+              alt="BYTE-0 Mascot"
+              width="56"
+              height="56"
+              class="h-14 w-14 border border-white/15 object-cover shrink-0"
+            />
+            <div>
+              <div class="font-mono text-xs text-primary tracking-widest uppercase">
+                Mascot: BYTE-0
+              </div>
+              <div class="text-xs text-gray-text">
+                Signal Crimson (#FF1E27) · Bone (#F5F5F4) · Wine (#4B1D21)
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

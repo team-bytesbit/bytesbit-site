@@ -61,11 +61,13 @@ async function onSubmit() {
           <input
             id="username"
             v-model="username"
+            name="username"
             type="text"
             autocomplete="username"
+            spellcheck="false"
             required
             placeholder="shahjabir"
-            class="w-full border border-white/20 bg-surface px-4 py-3 text-sm text-white placeholder-white/25 focus:border-primary focus:outline-none"
+            class="w-full border border-white/20 bg-surface px-4 py-3 text-sm text-white placeholder-white/25 focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none"
           />
         </div>
 
@@ -79,17 +81,19 @@ async function onSubmit() {
           <input
             id="password"
             v-model="password"
+            name="password"
             type="password"
             autocomplete="current-password"
             required
             placeholder="••••••••••••"
-            class="w-full border border-white/20 bg-surface px-4 py-3 text-sm text-white placeholder-white/25 focus:border-primary focus:outline-none"
+            class="w-full border border-white/20 bg-surface px-4 py-3 text-sm text-white placeholder-white/25 focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none"
           />
         </div>
 
         <div
           v-if="errorMsg"
           role="alert"
+          aria-live="polite"
           class="border border-primary/60 bg-primary/10 px-4 py-3 text-xs font-mono text-white"
         >
           [DENIED] {{ errorMsg }}
@@ -100,7 +104,7 @@ async function onSubmit() {
           :disabled="loading"
           class="btn-tactical w-full text-xs font-bold tracking-[0.25em] uppercase border border-primary bg-primary text-black px-6 py-3.5 hover:bg-transparent hover:text-primary disabled:opacity-50"
         >
-          {{ loading ? 'VERIFYING...' : 'AUTHENTICATE' }}
+          {{ loading ? 'VERIFYING…' : 'AUTHENTICATE' }}
         </button>
       </form>
 

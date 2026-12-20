@@ -160,5 +160,82 @@ const sections = [
         </div>
       </div>
     </section>
+
+    <!-- Brand Identity & Mascot Spotlight -->
+    <section class="border-t border-white/10 py-24 px-6 bg-surface/50">
+      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="flex items-center gap-6">
+          <div class="border border-white/15 bg-wine p-3 shrink-0">
+            <img
+              src="/images/mascot.jpg"
+              alt="BYTE-0 — Bit Bytes Mascot"
+              width="208"
+              height="208"
+              loading="lazy"
+              class="h-44 w-44 sm:h-52 sm:w-52 object-cover"
+            />
+          </div>
+          <div class="hidden sm:flex flex-col gap-3">
+            <div class="border border-white/15 bg-black p-3">
+              <img
+                src="/logo.svg"
+                alt="Bit Bytes Geometric Mark"
+                width="64"
+                height="64"
+                class="h-14 w-14"
+              />
+            </div>
+            <div class="space-y-1.5 font-mono text-[10px] tracking-widest text-gray-text">
+              <div class="flex items-center gap-2">
+                <span class="inline-block h-3 w-3 bg-primary" />
+                <span>#FF1E27</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="inline-block h-3 w-3 bg-foreground" />
+                <span>#F5F5F4</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="inline-block h-3 w-3 bg-wine border border-white/20" />
+                <span>#4B1D21</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-[2px] bg-primary" />
+            <span class="text-xs font-medium tracking-[0.3em] text-gray-text uppercase">
+              Identity · IP
+            </span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            MEET <span class="text-primary">BYTE-0</span>
+          </h2>
+          <p class="mt-4 text-sm text-gray-text leading-relaxed max-w-lg">
+            Our minimal three-color squad mascot built for clarity down to 32×32px — paired with the
+            dual-bit <strong class="text-white">BB</strong> monogram,
+            <strong class="text-white">Space Grotesk</strong> display type, and
+            <strong class="text-white">Signal Crimson</strong> palette.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href="/logo-wordmark.svg"
+              target="_blank"
+              class="btn-tactical text-xs font-medium tracking-widest border border-white/20 text-white px-4 py-2.5 hover:border-primary hover:text-primary"
+            >
+              WORDMARK SVG
+            </a>
+            <a
+              href="/logo.svg"
+              target="_blank"
+              class="btn-tactical text-xs font-medium tracking-widest border border-primary text-primary px-4 py-2.5 hover:bg-primary hover:text-black"
+            >
+              LOGO MARK SVG
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 </template>

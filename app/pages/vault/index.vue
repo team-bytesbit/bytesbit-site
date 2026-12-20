@@ -114,14 +114,16 @@ onMounted(loadIndex)
       <input
         id="vault-search"
         v-model="searchQuery"
-        type="text"
-        placeholder="Search private notes (Bangla or English)..."
-        class="w-full border border-white/20 bg-surface px-4 py-3.5 text-sm text-white placeholder-white/30 focus:border-primary focus:outline-none"
+        name="vault-search"
+        type="search"
+        autocomplete="off"
+        placeholder="Search private notes (Bangla or English)…"
+        class="w-full border border-white/20 bg-surface px-4 py-3.5 text-sm text-white placeholder-white/30 focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary focus-visible:outline-none"
       />
 
       <div v-if="searchQuery.trim()" class="mt-3 border border-white/15 bg-black">
-        <div v-if="searching" class="px-4 py-4 font-mono text-xs text-gray-text">
-          Searching D1 index...
+        <div v-if="searching" aria-live="polite" class="px-4 py-4 font-mono text-xs text-gray-text">
+          Searching D1 index…
         </div>
         <div v-else-if="!searchResults.length" class="px-4 py-4 font-mono text-xs text-gray-text">
           No matching private notes found.
@@ -144,8 +146,12 @@ onMounted(loadIndex)
     </div>
 
     <!-- Loading / Error / Empty states -->
-    <div v-if="loading" class="mt-12 font-mono text-xs tracking-widest uppercase text-gray-text">
-      Loading private vault index from D1...
+    <div
+      v-if="loading"
+      aria-live="polite"
+      class="mt-12 font-mono text-xs tracking-widest uppercase text-gray-text"
+    >
+      Loading private vault index from D1…
     </div>
 
     <div

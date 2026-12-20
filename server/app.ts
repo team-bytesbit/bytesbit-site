@@ -2,8 +2,9 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { logger } from 'hono/logger'
 import team from '~~/shared/data/team.json'
-import guideIndex from '~~/shared/data/generated/guide-index.json'
 import { fetchCtfTimeTeam } from './utils/ctftime'
+import { authRouter } from './routes/auth'
+import { vaultRouter } from './routes/vault'
 import type { AppEnv } from './types/hono'
 
 export const apiApp = new Hono<AppEnv>().basePath('/api')
@@ -14,50 +15,39 @@ apiApp.use(
   '*',
   cors({
     origin: ['https://bytesbit.tech', 'http://localhost:3000'],
+    credentials: true,
     allowMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
     allowHeaders: ['Content-Type', 'Authorization']
   })
 )
 
 apiApp.use('*', async (c, next) => {
-  const requestId =
-    c.req.header('x-request-id') ||
-    (typeof crypto !== 'undefined' && 'randomUUID' in crypto
-      ? crypto.randomUUID()
-      : `${Date.now()}`)
+  const requestId = c.req.header('x-request-id') || crypto.randomUUID()
   c.set('requestId', requestId)
   c.header('x-request-id', requestId)
   await next()
 })
 
-// Health check
+// Public endpoints
 apiApp.get('/health', (c) => {
   return c.json({
     ok: true,
     service: 'bytesbit-api',
     framework: 'hono',
+    storage: {
+      d1: Boolean(c.env?.DB),
+      r2: Boolean(c.env?.VAULT_BUCKET),
+      kv: Boolean(c.env?.SESSION_KV)
+    },
     timestamp: new Date().toISOString(),
     requestId: c.get('requestId')
   })
 })
 
-// Team metadata from shared JSON
 apiApp.get('/team', (c) => {
   return c.json(team)
 })
 
-// Synced CTF-Guide statistics
-apiApp.get('/guide/stats', (c) => {
-  return c.json({
-    syncedAt: guideIndex.syncedAt,
-    source: guideIndex.source,
-    totalFiles: guideIndex.totalFiles,
-    totalWikiLinks: guideIndex.totalWikiLinks,
-    sectionCount: guideIndex.sections.length
-  })
-})
-
-// Proxied CTFtime team profile (CORS-safe for frontend & future KV caching)
 apiApp.get('/ctftime/team', async (c) => {
   const data = await fetchCtfTimeTeam(String(team.ctftimeId))
   if (!data) {
@@ -84,15 +74,15 @@ apiApp.get('/ctftime/team', async (c) => {
       alias: data.primary_alias || team.alias,
       country: data.country || team.country,
       academic: Boolean(data.academic),
-      url: team.ctftimeUrl
+      url: team.ctftimeUrl,
+      rating: data.rating || {}
     }
   })
 })
 
-// Future backend routes can be mounted cleanly here:
-// apiApp.route('/writeups', writeupsRouter)
-// apiApp.route('/auth', authRouter)
-// apiApp.route('/events', eventsRouter)
+// Auth & private Obsidian vault routers
+apiApp.route('/auth', authRouter)
+apiApp.route('/vault', vaultRouter)
 
 apiApp.notFound((c) => {
   return c.json({ ok: false, error: 'API route not found', path: c.req.path }, 404)

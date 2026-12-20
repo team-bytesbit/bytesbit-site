@@ -1,7 +1,17 @@
+export interface AuthUser {
+  id: string
+  username: string
+  displayName: string
+  role: 'admin' | 'member'
+}
+
 export interface TeamMember {
+  number: string
   handle: string
   role: string
+  specialties: string
   status: 'Active' | 'Open' | string
+  isLead?: boolean
   ctftime: boolean
   focus: string[]
   bio: string
@@ -23,7 +33,6 @@ export interface TeamProfile {
   ctftimeId: number
   ctftimeUrl: string
   githubOrg: string
-  roadmapRepo: string
   tagline: string
   taglineBn: string
   email: string
@@ -31,13 +40,30 @@ export interface TeamProfile {
   rotatingRoles: RotatingRole[]
 }
 
-export interface GuideTocItem {
+export interface VaultTocItem {
   depth: number
   id: string
   text: string
 }
 
-export interface GuidePage {
+export interface VaultNoteListItem {
+  slug: string
+  title: string
+  tags: string[]
+  excerpt: string
+  readingMinutes: number
+  updatedAt: string
+}
+
+export interface VaultSection {
+  key: string
+  order: number
+  title: string
+  titleBn: string
+  items: VaultNoteListItem[]
+}
+
+export interface VaultNote {
   slug: string
   title: string
   sectionKey: string
@@ -47,20 +73,10 @@ export interface GuidePage {
   readingMinutes: number
   wordCount: number
   relPath: string
-  editUrl: string
-  toc: GuideTocItem[]
+  toc: VaultTocItem[]
   html: string
   prev: { slug: string; title: string } | null
   next: { slug: string; title: string } | null
-}
-
-export interface GuideSearchItem {
-  slug: string
-  title: string
-  section: string
-  tags: string[]
-  excerpt: string
-  content: string
 }
 
 export interface CtfTimeTeamResponse {

@@ -1,87 +1,72 @@
-# Bit Bytes (`bytesbit.tech`)
+# BIT BYTES (`bytesbit.tech`)
 
-Official website for the **Bit Bytes** CTF team (Bangladesh · [CTFtime #457983](https://ctftime.org/team/457983)), built with **Nuxt 4**, **Hono.js**, **Tailwind CSS**, and **Cloudflare Pages**.
+Official multi-page website and **private authenticated Obsidian Vault** for the **Bit Bytes** CTF team (Bangladesh · [CTFtime #457983](https://ctftime.org/team/457983)), built with:
 
-All Bangla CTF guides and roadmaps are automatically synced from [`team-bytesbit/ctf-roadmap`](https://github.com/team-bytesbit/ctf-roadmap) (`D:\Note\CTF-Guide` locally), preserving Obsidian `[[WikiLinks]]` and callouts.
+- **Frontend:** Nuxt 4 (`app/` directory structure) + Tailwind CSS (sharp monochrome + crimson design inspired by [hackratic.vercel.app](https://hackratic.vercel.app/), multi-page architecture)
+- **Backend API:** Hono.js mounted via Nitro (`server/app.ts` + `server/api/[...].ts`)
+- **Edge Storage (Cloudflare):**
+  - **D1 (`DB`):** Users (PBKDF2-SHA256 salted hashes), private note metadata/search index, and audit logs
+  - **R2 (`VAULT_BUCKET`):** Private compiled Obsidian notes (never publicly accessible, never bundled into `dist/`)
+  - **KV (`SESSION_KV`):** Hashed session tokens (`HttpOnly; SameSite=Lax; Secure` cookies) & login rate limiting
+  - _(Note: Cloudflare does not have a "k2" product — `KV` + `R2` + `D1` cover everything needed.)_
 
-## Directory Structure (Nuxt 4.x)
+## Pages
 
-```text
-app/               # Frontend (app.vue, app.config.ts, error.vue, assets, components, layouts, pages)
-server/            # Hono.js backend API bridged via Nitro (server/app.ts + server/api/[...].ts)
-shared/            # Shared data, generated vault JSON, and TypeScript types
-public/            # Static root assets (favicon.svg, _headers)
-scripts/           # Obsidian vault sync script (sync-content.mjs)
-infra/terraform/   # Optional Cloudflare Pages + DNS IaC
-.github/workflows/ # CI & Cloudflare Pages auto-deploy
-```
+| Route              | Access             | Purpose                                                   |
+| ------------------ | ------------------ | --------------------------------------------------------- |
+| `/`                | Public             | Full-screen tactical hero + multi-page directory          |
+| `/about`           | Public             | Mission, ethics & legal disclaimer                        |
+| `/members`         | Public             | `#01`–`#03` roster & rotating team responsibilities       |
+| `/stats`           | Public             | Live CTFtime `#457983` stats via Hono `/api/ctftime/team` |
+| `/events`          | Public             | Future post-CTF results & public writeups                 |
+| `/contact`         | Public             | Email, GitHub, and CTFtime channels                       |
+| `/login`           | Public             | Private team vault sign-in (no open registration)         |
+| `/vault`           | **Private (Auth)** | Private Obsidian vault index & D1 search                  |
+| `/vault/[...slug]` | **Private (Auth)** | Private note reader streaming from R2                     |
 
-## Hono.js API Endpoints (`/api/*`)
+## Security Guarantee
 
-All `/api/*` requests are routed through **Hono.js** (`server/app.ts`) via `server/api/[...].ts` and work in both local dev and Cloudflare Pages Functions:
+- **Zero private notes in `dist/`:** `scripts/sync-content.mjs` outputs strictly to `.private-vault/` (gitignored). `/vault/**` and `/login` are configured with `ssr: false, prerender: false`.
+- **Constant-time verification & Web Crypto:** Passwords use PBKDF2-SHA256 (100k iterations, random 16-byte salt). Session tokens are stored **SHA-256 hashed** in KV. `VAULT_SYNC_TOKEN` is checked in constant time.
+- **Make your GitHub notes repo private:** Ensure `github.com/team-bytesbit/ctf-roadmap` is set to **Private** on GitHub so raw Markdown notes are never publicly readable.
 
-- `GET /api/health` — API health check & request ID
-- `GET /api/team` — Team profile from `shared/data/team.json`
-- `GET /api/guide/stats` — Synced CTF-Guide statistics
-- `GET /api/ctftime/team` — CORS-safe proxy to CTFtime API v1 (`#457983`)
+## Quick Setup (Cloudflare D1, R2, KV)
 
-To add future backend features, create a Hono router under `server/` and mount it with `apiApp.route('/your-feature', router)` in `server/app.ts`.
+1. Provision resources (via `wrangler` or `infra/terraform/`):
+   ```bash
+   npx wrangler d1 create bytesbit-vault-db
+   npx wrangler r2 bucket create bytesbit-private-vault
+   npx wrangler kv namespace create SESSION_KV
+   ```
+2. Update `database_id` and `id` in `wrangler.jsonc`.
+3. Apply the D1 schema:
+   ```bash
+   npx wrangler d1 migrations apply bytesbit-vault-db --remote
+   ```
+4. Set the private sync secret (used only by `vault:push`):
+   ```bash
+   npx wrangler pages secret put VAULT_SYNC_TOKEN --project-name=bytesbit-site
+   ```
+5. Provision a team member account (generates salted PBKDF2-SHA256 SQL — no plaintext passwords stored in git):
+   ```bash
+   pnpm run user:sql shahjabir "Shah Jabir" "YOUR_STRONG_PASSWORD" admin
+   # Run the output SQL via:
+   npx wrangler d1 execute bytesbit-vault-db --remote --command "<SQL>"
+   ```
+6. Compile & push private Obsidian notes from `D:\Note\CTF-Guide` into D1 + R2:
+   ```bash
+   pnpm run vault:build
+   VAULT_SYNC_TOKEN="your-secret" pnpm run vault:push
+   ```
 
-## Quick Start
+## Local Scripts
 
-```bash
-npm install
-npm run dev
-```
-
-By default, `npm run sync` reads from `D:\Note\CTF-Guide` (if present) or `.content-sync/ctf-roadmap`. Override with:
-
-```bash
-CTF_GUIDE_DIR=/path/to/ctf-roadmap npm run sync
-```
-
-## Scripts
-
-| Command                | Description                                                                                      |
-| ---------------------- | ------------------------------------------------------------------------------------------------ |
-| `npm run sync`         | Compiles Obsidian Markdown (`[[WikiLinks]]`, callouts, TOC, search index) into `data/generated/` |
-| `npm run dev`          | Syncs content and starts Nuxt dev server on `http://localhost:3000`                              |
-| `npm run generate`     | Syncs content and builds static output to `dist` for Cloudflare Pages                            |
-| `npm run lint`         | Runs ESLint across Vue/TS/JS files                                                               |
-| `npm run format:check` | Checks code formatting with Prettier                                                             |
-| `npm run format`       | Auto-formats files with Prettier                                                                 |
-
-## Docker (Optional Dev Environment)
-
-```bash
-docker compose up --build
-```
-
-Pass `CTF_GUIDE_PATH=/path/to/ctf-roadmap` if your vault lives somewhere other than `D:/Note/CTF-Guide`.
-
-## CI/CD (GitHub Actions)
-
-- **`.github/workflows/ci.yml`** — Runs ESLint, Prettier check, content sync, and static generation on every push/PR.
-- **`.github/workflows/deploy.yml`** — Pulls the latest `team-bytesbit/ctf-roadmap`, builds `.output/public`, and deploys to Cloudflare Pages. Also accepts `repository_dispatch` (`content-updated`) so pushes to `ctf-roadmap` automatically rebuild `bytesbit.tech`.
-
-Required GitHub Secrets for auto-deploy:
-
-- `CLOUDFLARE_API_TOKEN`
-- `CLOUDFLARE_ACCOUNT_ID`
-
-## Infrastructure as Code (`infra/terraform/`)
-
-A minimal **Terraform** configuration is included in `infra/terraform/` to manage the Cloudflare Pages project, custom domain, and DNS records for `bytesbit.tech`.
-
-```bash
-cd infra/terraform
-cp terraform.tfvars.example terraform.tfvars
-# Fill in your Cloudflare IDs & token (never commit terraform.tfvars!)
-terraform init
-terraform plan
-```
-
-### Why Pulumi, Ansible, Chef, and Puppet Are Not Included
-
-- **Pulumi:** Redundant alongside Terraform for a simple static Cloudflare Pages + DNS setup.
-- **Ansible / Chef / Puppet:** Configuration management tools are designed for **self-hosted VMs/servers** (OS packages, firewalls, services). Because `bytesbit.tech` runs on **serverless Cloudflare Pages**, there are no servers to configure. (Consider adding Ansible only later if the team provisions a dedicated VPS for Attack-Defense CTFs or reverse-shell relays.)
+| Command                 | Description                                                         |
+| ----------------------- | ------------------------------------------------------------------- |
+| `pnpm run dev`          | Starts Nuxt 4 + Hono dev server on `http://localhost:3000`          |
+| `pnpm run build`        | Builds public pages + Cloudflare Pages Hono Worker (`dist/`)        |
+| `pnpm run vault:build`  | Compiles private Obsidian notes into `.private-vault/` (gitignored) |
+| `pnpm run vault:push`   | Uploads `.private-vault/bundle.json` securely to `/api/vault/sync`  |
+| `pnpm run user:sql`     | Generates a PBKDF2-SHA256 SQL `INSERT` for a vault member           |
+| `pnpm run lint`         | Runs ESLint across app, server, and scripts                         |
+| `pnpm run format:check` | Checks formatting with Prettier                                     |

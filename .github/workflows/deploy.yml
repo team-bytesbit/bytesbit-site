@@ -3,8 +3,6 @@ name: Deploy to Cloudflare Pages
 on:
   push:
     branches: [main]
-  repository_dispatch:
-    types: [content-updated]
   workflow_dispatch:
 
 permissions:
@@ -17,12 +15,6 @@ jobs:
     steps:
       - name: Checkout site repository
         uses: actions/checkout@v4
-
-      - name: Checkout latest CTF roadmap content
-        uses: actions/checkout@v4
-        with:
-          repository: team-bytesbit/ctf-roadmap
-          path: .content-sync/ctf-roadmap
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -38,10 +30,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Sync content & build static site
-        env:
-          CTF_GUIDE_DIR: ${{ github.workspace }}/.content-sync/ctf-roadmap
-        run: pnpm run generate
+      - name: Build Nuxt 4 + Hono Cloudflare Pages bundle
+        run: pnpm run build
 
       - name: Publish to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3

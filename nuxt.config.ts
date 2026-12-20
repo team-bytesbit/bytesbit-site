@@ -1,5 +1,5 @@
 export default defineNuxtConfig({
-  compatibilityDate: '2025-03-01',
+  compatibilityDate: '2026-12-21',
   devtools: { enabled: true },
 
   modules: ['@nuxtjs/tailwindcss', '@nuxt/eslint'],
@@ -8,20 +8,20 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      htmlAttrs: { lang: 'bn' },
-      title: 'Bit Bytes — Bangladesh CTF Team',
-      titleTemplate: '%s · Bit Bytes (bytesbit.tech)',
+      htmlAttrs: { lang: 'en' },
+      title: 'BIT BYTES — CTF Team',
+      titleTemplate: '%s · BIT BYTES',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
           content:
-            'Bit Bytes (CTFtime #457983) — A Bangladesh CTF team learning systematically, sharing Bangla CTF guides, writeups, and cybersecurity resources.'
+            'Bit Bytes (CTFtime #457983) — A Bangladesh Capture The Flag team. We learn, compete, and grow together one challenge at a time.'
         },
-        { name: 'theme-color', content: '#090d16' },
+        { name: 'theme-color', content: '#000000' },
         { property: 'og:type', content: 'website' },
-        { property: 'og:site_name', content: 'Bit Bytes' },
+        { property: 'og:site_name', content: 'BIT BYTES' },
         { property: 'og:url', content: 'https://bytesbit.tech' }
       ],
       link: [
@@ -34,17 +34,23 @@ export default defineNuxtConfig({
         },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap'
+          href: 'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap'
         }
       ]
     }
   },
 
+  routeRules: {
+    '/vault': { ssr: false, prerender: false },
+    '/vault/**': { ssr: false, prerender: false },
+    '/login': { ssr: false, prerender: false }
+  },
+
   nitro: {
     preset: 'cloudflare-pages',
     prerender: {
-      crawlLinks: true,
-      routes: ['/']
+      crawlLinks: false,
+      routes: ['/', '/about', '/members', '/stats', '/events', '/contact']
     }
   },
 
@@ -52,8 +58,7 @@ export default defineNuxtConfig({
     public: {
       siteUrl: 'https://bytesbit.tech',
       ctftimeTeamId: '457983',
-      githubOrg: 'https://github.com/team-bytesbit',
-      roadmapRepo: 'https://github.com/team-bytesbit/ctf-roadmap'
+      githubOrg: 'https://github.com/team-bytesbit'
     }
   }
 })

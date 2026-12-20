@@ -2,75 +2,91 @@
 import team from '~~/shared/data/team.json'
 
 useHead({
-  title: 'About & Ethics'
+  title: 'About'
 })
 </script>
 
 <template>
-  <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-    <div class="font-mono text-xs uppercase tracking-wider text-cyan-400">Mission & Ethics</div>
-    <h1 class="mt-2 text-3xl font-bold text-white sm:text-4xl">About {{ team.name }}</h1>
-
-    <div class="mt-6 space-y-6 text-slate-300 leading-relaxed">
-      <p>
-        <strong>{{ team.name }}</strong> (alias <code class="text-cyan-300">{{ team.alias }}</code>,
-        CTFtime
-        <a
-          :href="team.ctftimeUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-cyan-300 hover:underline"
-          >#{{ team.ctftimeId }}</a
-        >) is a Bangladesh-based Capture The Flag team focused on structured learning, collaborative
-        problem-solving, and clear Bengali technical documentation.
-      </p>
-
-      <div class="ctf-callout ctf-callout-warning">
-        <div class="ctf-callout-title"><span>⚠️</span><span>Ethics & Legal Disclaimer</span></div>
-        <div class="ctf-callout-body">
-          <p>
-            All guides, tools, commands, and future writeups published on
-            <strong>{{ team.domain }}</strong> are strictly for
-            <strong>educational purposes</strong>, authorized <strong>CTF competitions</strong>, and
-            legal <strong>Bug Bounty / lab environments</strong>. Testing systems without explicit
-            permission is illegal and prohibited.
+  <div class="relative min-h-[calc(100vh-4rem)] border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+        <div>
+          <div class="flex items-center gap-4 mb-6">
+            <div class="w-12 h-[2px] bg-primary" />
+            <span class="text-xs font-medium tracking-[0.3em] text-gray-text uppercase">
+              About Us
+            </span>
+          </div>
+          <h1 class="text-4xl sm:text-6xl font-bold tracking-tight text-white leading-tight">
+            WE ARE <span class="text-primary">BIT BYTES</span>
+          </h1>
+          <p class="mt-6 text-base text-gray-text leading-relaxed">
+            A Bangladesh Capture The Flag team ({{ team.country }} · CTFtime #{{ team.ctftimeId }})
+            built by developers committed to learning offensive and defensive security
+            systematically — one challenge at a time.
           </p>
+          <p class="mt-4 font-bn text-base text-white/75 leading-relaxed">
+            {{ team.taglineBn }}
+          </p>
+
+          <div class="mt-10 flex flex-wrap gap-3">
+            <NuxtLink
+              to="/members"
+              class="btn-tactical text-xs font-medium tracking-widest border border-primary text-primary px-6 py-3 hover:bg-primary hover:text-black"
+            >
+              MEET MEMBERS
+            </NuxtLink>
+            <NuxtLink
+              to="/stats"
+              class="btn-tactical text-xs font-medium tracking-widest border border-white/20 text-white px-6 py-3 hover:border-primary hover:text-primary"
+            >
+              CTF STATS
+            </NuxtLink>
+          </div>
+        </div>
+
+        <div class="border border-white/10 bg-surface p-8 space-y-6">
+          <div class="grid grid-cols-2 gap-6 pb-6 border-b border-white/10">
+            <div>
+              <div class="font-mono text-3xl font-bold text-primary">
+                {{ team.members.filter((m) => m.status === 'Active').length }}
+              </div>
+              <div class="mt-1 text-[11px] tracking-[0.2em] uppercase text-gray-text">
+                Active Members
+              </div>
+            </div>
+            <div>
+              <div class="font-mono text-3xl font-bold text-white">{{ team.country }}</div>
+              <div class="mt-1 text-[11px] tracking-[0.2em] uppercase text-gray-text">
+                Region (UTC+6)
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-xs font-mono tracking-[0.2em] uppercase text-primary mb-2">
+              // ETHICS & LEGAL
+            </div>
+            <p class="text-sm text-gray-text leading-relaxed">
+              Every tool, technique, and research note produced by {{ team.name }} is strictly
+              restricted to <strong class="text-white">authorized CTF competitions</strong>, legal
+              labs, and responsible security disclosure. Unauthorized testing against external
+              systems is strictly prohibited.
+            </p>
+          </div>
+
+          <div class="pt-4 border-t border-white/10">
+            <div class="text-xs font-mono tracking-[0.2em] uppercase text-white/70 mb-2">
+              // PRIVATE KNOWLEDGE VAULT
+            </div>
+            <p class="text-sm text-gray-text leading-relaxed">
+              Our internal Obsidian guides, checklists, and working notes are stored privately in
+              Cloudflare D1 and R2 behind authenticated sessions. Nothing private is exposed
+              publicly.
+            </p>
+          </div>
         </div>
       </div>
-
-      <section class="rounded-xl border border-border bg-surface p-6">
-        <h2 class="text-lg font-bold text-white">Links & Contact</h2>
-        <ul class="mt-3 space-y-2 text-sm">
-          <li>
-            Domain: <span class="font-mono text-cyan-300">https://{{ team.domain }}</span>
-          </li>
-          <li>
-            Email: <span class="font-mono text-cyan-300">{{ team.email }}</span>
-          </li>
-          <li>
-            CTFtime:
-            <a
-              :href="team.ctftimeUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-mono text-cyan-300 hover:underline"
-            >
-              {{ team.ctftimeUrl }}
-            </a>
-          </li>
-          <li>
-            GitHub:
-            <a
-              :href="team.githubOrg"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="font-mono text-cyan-300 hover:underline"
-            >
-              {{ team.githubOrg }}
-            </a>
-          </li>
-        </ul>
-      </section>
     </div>
   </div>
 </template>

@@ -8,51 +8,62 @@
   "ctftimeId": 457983,
   "ctftimeUrl": "https://ctftime.org/team/457983",
   "githubOrg": "https://github.com/team-bytesbit",
-  "roadmapRepo": "https://github.com/team-bytesbit/ctf-roadmap",
-  "tagline": "Learn CTF systematically. Document everything. Build toward real-world security.",
-  "taglineBn": "নিয়মিত শেখা, পরিষ্কার ডকুমেন্টেশন এবং নৈতিক সিকিউরিটি চর্চা।",
+  "tagline": "LEARN · EXPLOIT · DOCUMENT · REPEAT",
+  "taglineBn": "নিয়মিত শেখা, শৃঙ্খলাবদ্ধ চর্চা এবং নৈতিক সিকিউরিটি গবেষণা।",
   "email": "team@bytesbit.tech",
   "members": [
     {
+      "number": "01",
       "handle": "shahjabir",
-      "role": "Captain / Web & Scripting",
+      "role": "Captain / Coordinator",
+      "specialties": "Web / Scripting / Source Review",
       "status": "Active",
+      "isLead": true,
       "ctftime": true,
       "focus": ["Web", "Scripting / PPC", "Source Review"],
-      "bio": "Co-founder of Bit Bytes focusing on web security, automation, and maintaining the team knowledge base."
+      "bio": "Co-founder of Bit Bytes leading web security research, automation tooling, and private team documentation."
     },
     {
+      "number": "02",
       "handle": "emranhossainx1",
-      "role": "Member / CTF Player",
+      "role": "Core Operator",
+      "specialties": "Core CTF / Research",
       "status": "Active",
+      "isLead": false,
       "ctftime": true,
-      "focus": ["Core CTF", "Research", "Collaboration"],
-      "bio": "Co-founder of Bit Bytes actively building core skills across Jeopardy CTF categories."
+      "focus": ["Core CTF", "Analysis", "Collaboration"],
+      "bio": "Co-founder of Bit Bytes building core offensive and defensive mastery across Jeopardy CTF categories."
     },
     {
-      "handle": "Open Slot",
-      "role": "3rd Core Seat (Pending)",
+      "number": "03",
+      "handle": "OPEN_SLOT",
+      "role": "Recruiting / Pending",
+      "specialties": "Rev / Pwn / Forensics / Crypto",
       "status": "Open",
+      "isLead": false,
       "ctftime": false,
       "focus": ["Rev / Pwn", "Forensics / OSINT", "Crypto"],
-      "bio": "Our roadmap is structured for a 3-person beginner-to-intermediate team. This seat is reserved for our 3rd teammate."
+      "bio": "Reserved for our 3rd core member. Our training workflow is built around a focused 3-player squad."
     }
   ],
   "rotatingRoles": [
     {
+      "index": "01",
       "title": "Captain / Coordinator",
-      "cycle": "Every 3 months",
-      "summary": "Event registration, timeline management, challenge assignment, and submission tracking."
+      "cycle": "3-MONTH ROTATION",
+      "summary": "Event registration, timeline control, challenge assignment, and submission tracking."
     },
     {
-      "title": "Scribe / Documentation Lead",
-      "cycle": "Every 3 months",
-      "summary": "Challenge tracker updates, retro coordination, and publishing clean writeups."
+      "index": "02",
+      "title": "Scribe / Docs Lead",
+      "cycle": "3-MONTH ROTATION",
+      "summary": "Maintaining private vault notes, challenge tracker updates, and post-CTF retrospectives."
     },
     {
+      "index": "03",
       "title": "Tooling / Infra Lead",
-      "cycle": "Every 3 months",
-      "summary": "Shared lab setup, script repositories, tool cheatsheets, and site sync pipeline."
+      "cycle": "3-MONTH ROTATION",
+      "summary": "Shared lab VMs, exploit templates, Cloudflare Workers/D1/R2/KV ops, and security hygiene."
     }
   ]
 }

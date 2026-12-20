@@ -13,12 +13,6 @@ jobs:
       - name: Checkout site repository
         uses: actions/checkout@v4
 
-      - name: Checkout CTF roadmap content
-        uses: actions/checkout@v4
-        with:
-          repository: team-bytesbit/ctf-roadmap
-          path: .content-sync/ctf-roadmap
-
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
@@ -39,7 +33,5 @@ jobs:
       - name: Check formatting (Prettier)
         run: pnpm run format:check
 
-      - name: Sync content & generate static site
-        env:
-          CTF_GUIDE_DIR: ${{ github.workspace }}/.content-sync/ctf-roadmap
-        run: pnpm run generate
+      - name: Build Nuxt 4 + Hono Cloudflare Pages bundle
+        run: pnpm run build

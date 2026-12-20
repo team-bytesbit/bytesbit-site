@@ -13,13 +13,29 @@ provider "cloudflare" {
   api_token = var.cloudflare_api_token
 }
 
+# Private Obsidian Vault Storage (D1 + R2 + KV)
+resource "cloudflare_d1_database" "vault_db" {
+  account_id = var.cloudflare_account_id
+  name       = "bytesbit-vault-db"
+}
+
+resource "cloudflare_r2_bucket" "vault_bucket" {
+  account_id = var.cloudflare_account_id
+  name       = "bytesbit-private-vault"
+}
+
+resource "cloudflare_workers_kv_namespace" "session_kv" {
+  account_id = var.cloudflare_account_id
+  title      = "bytesbit-session-kv"
+}
+
 resource "cloudflare_pages_project" "bytesbit_site" {
   account_id        = var.cloudflare_account_id
   name              = var.pages_project_name
   production_branch = "main"
 
   build_config {
-    build_command   = "npm run generate"
+    build_command   = "pnpm run build"
     destination_dir = "dist"
   }
 }

@@ -11,22 +11,36 @@ function handleClear() {
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col items-center justify-center bg-canvas px-4 text-center">
-    <div class="font-mono text-6xl font-extrabold text-cyan-400">
-      {{ error.statusCode || 404 }}
+  <div
+    class="min-h-screen flex flex-col items-center justify-center bg-black px-6 text-center relative overflow-hidden"
+  >
+    <div class="absolute inset-0 bg-tactical-grid opacity-40" />
+    <div class="relative z-10 max-w-lg">
+      <div class="w-16 h-[2px] bg-primary mx-auto mb-6" />
+      <div class="font-mono text-7xl md:text-8xl font-bold tracking-tighter text-primary">
+        {{ error.statusCode || 404 }}
+      </div>
+      <h1 class="mt-4 text-xl font-bold tracking-widest uppercase text-white">
+        {{ error.statusMessage || 'Route Not Found' }}
+      </h1>
+      <p class="mt-3 text-sm text-gray-text">
+        This path does not exist or requires vault authentication.
+      </p>
+      <div class="mt-8 flex items-center justify-center gap-3">
+        <button
+          type="button"
+          class="btn-tactical text-xs font-medium tracking-widest border border-primary text-primary px-6 py-3 hover:bg-primary hover:text-black"
+          @click="handleClear"
+        >
+          RETURN HOME
+        </button>
+        <NuxtLink
+          to="/login"
+          class="btn-tactical text-xs font-medium tracking-widest border border-white/20 text-white px-6 py-3 hover:border-primary hover:text-primary"
+        >
+          VAULT LOGIN
+        </NuxtLink>
+      </div>
     </div>
-    <h1 class="mt-4 text-2xl font-bold text-white">
-      {{ error.statusMessage || 'Page not found' }}
-    </h1>
-    <p class="mt-2 max-w-md text-sm text-slate-400">
-      The requested route could not be found on bytesbit.tech.
-    </p>
-    <button
-      type="button"
-      class="mt-6 rounded-lg bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300"
-      @click="handleClear"
-    >
-      Back to Home
-    </button>
   </div>
 </template>

@@ -1,10 +1,12 @@
 import { apiApp } from '../app'
+import type { AppBindings } from '../types/hono'
 
 /**
- * Catch-all Nitro bridge that delegates all `/api/*` requests to Hono.js.
- * Works seamlessly in Node dev server and on Cloudflare Pages Functions.
+ * Catch-all Nitro bridge forwarding `/api/*` requests to Hono.js
+ * with Cloudflare Pages / Workers bindings (`DB`, `VAULT_BUCKET`, `SESSION_KV`, secrets).
  */
 export default defineEventHandler((event) => {
   const request = toWebRequest(event)
-  return apiApp.fetch(request)
+  const cfEnv = (event.context.cloudflare?.env || {}) as AppBindings
+  return apiApp.fetch(request, cfEnv)
 })

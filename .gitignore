@@ -6,7 +6,9 @@
 dist
 node_modules
 
-# Generated synced content (rebuilt by `pnpm run sync`)
+# Private vault compiled bundle & local Wrangler secrets (NEVER commit!)
+.private-vault/
+.dev.vars
 shared/data/generated/
 .content-sync/
 

@@ -1,0 +1,58 @@
+{
+  "name": "Bit Bytes",
+  "alias": "bit_bytes",
+  "domain": "bytesbit.tech",
+  "country": "BD",
+  "countryName": "Bangladesh",
+  "timezone": "Asia/Dhaka (UTC+6)",
+  "ctftimeId": 457983,
+  "ctftimeUrl": "https://ctftime.org/team/457983",
+  "githubOrg": "https://github.com/team-bytesbit",
+  "roadmapRepo": "https://github.com/team-bytesbit/ctf-roadmap",
+  "tagline": "Learn CTF systematically. Document everything. Build toward real-world security.",
+  "taglineBn": "নিয়মিত শেখা, পরিষ্কার ডকুমেন্টেশন এবং নৈতিক সিকিউরিটি চর্চা।",
+  "email": "team@bytesbit.tech",
+  "members": [
+    {
+      "handle": "shahjabir",
+      "role": "Captain / Web & Scripting",
+      "status": "Active",
+      "ctftime": true,
+      "focus": ["Web", "Scripting / PPC", "Source Review"],
+      "bio": "Co-founder of Bit Bytes focusing on web security, automation, and maintaining the team knowledge base."
+    },
+    {
+      "handle": "emranhossainx1",
+      "role": "Member / CTF Player",
+      "status": "Active",
+      "ctftime": true,
+      "focus": ["Core CTF", "Research", "Collaboration"],
+      "bio": "Co-founder of Bit Bytes actively building core skills across Jeopardy CTF categories."
+    },
+    {
+      "handle": "Open Slot",
+      "role": "3rd Core Seat (Pending)",
+      "status": "Open",
+      "ctftime": false,
+      "focus": ["Rev / Pwn", "Forensics / OSINT", "Crypto"],
+      "bio": "Our roadmap is structured for a 3-person beginner-to-intermediate team. This seat is reserved for our 3rd teammate."
+    }
+  ],
+  "rotatingRoles": [
+    {
+      "title": "Captain / Coordinator",
+      "cycle": "Every 3 months",
+      "summary": "Event registration, timeline management, challenge assignment, and submission tracking."
+    },
+    {
+      "title": "Scribe / Documentation Lead",
+      "cycle": "Every 3 months",
+      "summary": "Challenge tracker updates, retro coordination, and publishing clean writeups."
+    },
+    {
+      "title": "Tooling / Infra Lead",
+      "cycle": "Every 3 months",
+      "summary": "Shared lab setup, script repositories, tool cheatsheets, and site sync pipeline."
+    }
+  ]
+}

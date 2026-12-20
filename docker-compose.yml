@@ -1,0 +1,16 @@
+services:
+  web:
+    build:
+      context: .
+      target: dev
+    ports:
+      - '3000:3000'
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - ${CTF_GUIDE_PATH:-D:/Note/CTF-Guide}:/ctf-guide:ro
+    environment:
+      CTF_GUIDE_DIR: /ctf-guide
+      HOST: 0.0.0.0
+      PORT: 3000
+    restart: unless-stopped

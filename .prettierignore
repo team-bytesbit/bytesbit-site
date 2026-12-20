@@ -1,0 +1,9 @@
+node_modules
+.nuxt
+.output
+dist
+shared/data/generated
+.content-sync
+package-lock.json
+pnpm-lock.yaml
+infra/terraform/.terraform

@@ -1,0 +1,5 @@
+cloudflare_api_token  = "REPLACE_WITH_TOKEN"
+cloudflare_account_id = "REPLACE_WITH_ACCOUNT_ID"
+cloudflare_zone_id    = "REPLACE_WITH_ZONE_ID"
+pages_project_name    = "bytesbit-site"
+domain                = "bytesbit.tech"

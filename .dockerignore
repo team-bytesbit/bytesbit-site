@@ -1,0 +1,9 @@
+node_modules
+.nuxt
+.output
+.git
+.content-sync
+shared/data/generated
+infra/terraform/.terraform
+*.log
+.env

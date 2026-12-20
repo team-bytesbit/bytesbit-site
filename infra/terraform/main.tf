@@ -1,0 +1,49 @@
+terraform {
+  required_version = ">= 1.6.0"
+
+  required_providers {
+    cloudflare = {
+      source  = "cloudflare/cloudflare"
+      version = "~> 4.40"
+    }
+  }
+}
+
+provider "cloudflare" {
+  api_token = var.cloudflare_api_token
+}
+
+resource "cloudflare_pages_project" "bytesbit_site" {
+  account_id        = var.cloudflare_account_id
+  name              = var.pages_project_name
+  production_branch = "main"
+
+  build_config {
+    build_command   = "npm run generate"
+    destination_dir = "dist"
+  }
+}
+
+resource "cloudflare_pages_domain" "root" {
+  account_id   = var.cloudflare_account_id
+  project_name = cloudflare_pages_project.bytesbit_site.name
+  domain       = var.domain
+}
+
+resource "cloudflare_record" "root_cname" {
+  zone_id = var.cloudflare_zone_id
+  name    = "@"
+  content = "${cloudflare_pages_project.bytesbit_site.name}.pages.dev"
+  type    = "CNAME"
+  proxied = true
+  ttl     = 1
+}
+
+resource "cloudflare_record" "www_cname" {
+  zone_id = var.cloudflare_zone_id
+  name    = "www"
+  content = var.domain
+  type    = "CNAME"
+  proxied = true
+  ttl     = 1
+}

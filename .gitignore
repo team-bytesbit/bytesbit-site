@@ -1,0 +1,30 @@
+# Nuxt build outputs
+.output
+.nuxt
+.nitro
+.cache
+dist
+node_modules
+
+# Generated synced content (rebuilt by `pnpm run sync`)
+shared/data/generated/
+.content-sync/
+
+# Env & logs
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+
+# Terraform local state
+infra/terraform/.terraform/
+infra/terraform/*.tfstate
+infra/terraform/*.tfstate.*
+infra/terraform/terraform.tfvars
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

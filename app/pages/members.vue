@@ -4,10 +4,13 @@ import team from '~~/shared/data/team.json'
 useHead({
   title: 'Members'
 })
+
+const rootRef = ref<HTMLElement | null>(null)
+useReveal(rootRef)
 </script>
 
 <template>
-  <div class="max-w-7xl mx-auto px-6 py-24">
+  <div ref="rootRef" class="max-w-7xl mx-auto px-6 py-24">
     <div
       class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-10 border-b border-white/10"
     >
@@ -28,10 +31,14 @@ useHead({
       </div>
     </div>
 
-    <div class="mt-10 grid grid-cols-1 md:grid-cols-3 border-t border-l border-white/10">
+    <div
+      data-reveal-group
+      class="mt-10 grid grid-cols-1 md:grid-cols-3 border-t border-l border-white/10"
+    >
       <article
         v-for="member in team.members"
         :key="member.number"
+        data-reveal-item
         class="border-r border-b border-white/10 bg-black p-8 flex flex-col justify-between transition-colors duration-200 hover:bg-surface"
       >
         <div>

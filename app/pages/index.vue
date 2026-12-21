@@ -5,6 +5,9 @@ useHead({
   title: 'Home'
 })
 
+const rootRef = ref<HTMLElement | null>(null)
+useReveal(rootRef)
+
 const sections = [
   {
     index: '01',
@@ -38,12 +41,15 @@ const sections = [
 </script>
 
 <template>
-  <div>
-    <!-- Full-screen tactical Hackratic-inspired Hero -->
+  <div ref="rootRef">
+    <!-- Full-screen tactical Hackratic-inspired Hero + Three.js Lattice -->
     <section
       class="relative min-h-[calc(100vh-4rem)] flex flex-col items-center justify-center px-6 overflow-hidden"
     >
-      <div class="absolute inset-0 bg-tactical-grid opacity-80" />
+      <div class="absolute inset-0 bg-tactical-grid opacity-75" />
+      <ClientOnly>
+        <HeroScene />
+      </ClientOnly>
       <div class="absolute inset-0 pointer-events-none bg-crt-scanlines" />
 
       <!-- 4 corner bracket accents -->
@@ -61,10 +67,11 @@ const sections = [
       />
 
       <div class="relative z-10 text-center max-w-5xl">
-        <div class="w-24 h-[2px] bg-primary mx-auto mb-8" />
+        <div data-reveal-hero class="w-24 h-[2px] bg-primary mx-auto mb-8" />
 
-        <div class="relative inline-block">
+        <div data-reveal-hero class="relative inline-block">
           <h1
+            translate="no"
             class="text-6xl sm:text-8xl lg:text-[9.5rem] font-bold tracking-tighter leading-none text-primary select-none"
           >
             BIT BYTES
@@ -85,17 +92,23 @@ const sections = [
           </span>
         </div>
 
-        <p class="mt-6 text-base sm:text-xl text-gray-text tracking-[0.3em] uppercase">
+        <p
+          data-reveal-hero
+          class="mt-6 text-base sm:text-xl text-gray-text tracking-[0.3em] uppercase"
+        >
           Capture The Flag Team
         </p>
 
-        <div class="mt-10 flex items-center justify-center gap-4 text-xs sm:text-sm text-gray-text">
+        <div
+          data-reveal-hero
+          class="mt-10 flex items-center justify-center gap-4 text-xs sm:text-sm text-gray-text"
+        >
           <span class="w-8 h-[1px] bg-gray-text" />
           <span class="tracking-[0.2em] uppercase">{{ team.tagline }}</span>
           <span class="w-8 h-[1px] bg-gray-text" />
         </div>
 
-        <div class="mt-12 flex flex-wrap items-center justify-center gap-4">
+        <div data-reveal-hero class="mt-12 flex flex-wrap items-center justify-center gap-4">
           <NuxtLink
             to="/members"
             class="btn-tactical text-xs font-medium tracking-widest border border-primary bg-primary text-black px-7 py-3.5 hover:bg-transparent hover:text-primary"
@@ -104,7 +117,7 @@ const sections = [
           </NuxtLink>
           <NuxtLink
             to="/vault"
-            class="btn-tactical text-xs font-medium tracking-widest border border-white/25 text-white px-7 py-3.5 hover:border-primary hover:text-primary"
+            class="btn-tactical text-xs font-medium tracking-widest border border-white/25 bg-black/50 backdrop-blur-sm text-white px-7 py-3.5 hover:border-primary hover:text-primary"
           >
             PRIVATE VAULT [LOCKED]
           </NuxtLink>
@@ -120,15 +133,17 @@ const sections = [
     </section>
 
     <!-- Multi-page navigation directory -->
-    <section class="border-t border-white/10 py-24 px-6 bg-black">
+    <section data-reveal-group class="border-t border-white/10 py-24 px-6 bg-black">
       <div class="max-w-7xl mx-auto">
-        <div class="flex items-center gap-4 mb-4">
+        <div data-reveal-item class="flex items-center gap-4 mb-4">
           <div class="w-12 h-[2px] bg-primary" />
           <span class="text-xs font-medium tracking-[0.3em] text-gray-text uppercase">
             Directory
           </span>
         </div>
-        <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white">EXPLORE BIT BYTES</h2>
+        <h2 data-reveal-item class="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+          EXPLORE BIT BYTES
+        </h2>
 
         <div
           class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-white/10"
@@ -136,14 +151,15 @@ const sections = [
           <NuxtLink
             v-for="item in sections"
             :key="item.index"
+            data-reveal-item
             :to="item.to"
             class="group relative border-r border-b border-white/10 bg-black p-8 transition-colors duration-200 hover:bg-surface"
           >
             <div class="flex items-center justify-between">
               <span class="font-mono text-xs text-primary tracking-widest">#{{ item.index }}</span>
-              <span class="text-xs text-gray-text group-hover:text-primary transition-colors"
-                >→</span
-              >
+              <span class="text-xs text-gray-text group-hover:text-primary transition-colors">
+                →
+              </span>
             </div>
             <div class="mt-6 text-[10px] tracking-[0.25em] text-gray-text uppercase">
               {{ item.label }}
@@ -162,9 +178,9 @@ const sections = [
     </section>
 
     <!-- Brand Identity & Mascot Spotlight -->
-    <section class="border-t border-white/10 py-24 px-6 bg-surface/50">
+    <section data-reveal-group class="border-t border-white/10 py-24 px-6 bg-surface/50">
       <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        <div class="flex items-center gap-6">
+        <div data-reveal-item class="flex items-center gap-6">
           <div class="border border-white/15 bg-wine p-3 shrink-0">
             <img
               src="/images/mascot.jpg"
@@ -202,7 +218,7 @@ const sections = [
           </div>
         </div>
 
-        <div>
+        <div data-reveal-item>
           <div class="flex items-center gap-4 mb-4">
             <div class="w-12 h-[2px] bg-primary" />
             <span class="text-xs font-medium tracking-[0.3em] text-gray-text uppercase">

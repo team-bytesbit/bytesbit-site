@@ -4,13 +4,16 @@ import team from '~~/shared/data/team.json'
 useHead({
   title: 'About'
 })
+
+const rootRef = ref<HTMLElement | null>(null)
+useReveal(rootRef)
 </script>
 
 <template>
-  <div class="relative min-h-[calc(100vh-4rem)] border-b border-white/10">
+  <div ref="rootRef" class="relative min-h-[calc(100vh-4rem)] border-b border-white/10">
     <div class="max-w-7xl mx-auto px-6 py-24">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-        <div>
+        <div data-reveal-hero>
           <div class="flex items-center gap-4 mb-6">
             <div class="w-12 h-[2px] bg-primary" />
             <span class="text-xs font-medium tracking-[0.3em] text-gray-text uppercase">
@@ -45,7 +48,7 @@ useHead({
           </div>
         </div>
 
-        <div class="border border-white/10 bg-surface p-8 space-y-6">
+        <div data-reveal-hero class="border border-white/10 bg-surface p-8 space-y-6">
           <div class="grid grid-cols-2 gap-6 pb-6 border-b border-white/10">
             <div>
               <div class="font-mono text-3xl font-bold text-primary">

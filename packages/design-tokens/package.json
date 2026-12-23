@@ -1,0 +1,11 @@
+{
+  "name": "@bytesbit/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tailwind": "./src/tailwind-preset.ts"
+  },
+  "types": "./src/index.ts"
+}

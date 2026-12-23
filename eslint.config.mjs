@@ -1,24 +1,50 @@
-// @ts-check
-import withNuxt from './.nuxt/eslint.config.mjs'
+import js from '@eslint/js'
+import globals from 'globals'
+import tseslint from 'typescript-eslint'
+import vueParser from 'vue-eslint-parser'
 
-export default withNuxt(
+export default tseslint.config(
   {
     ignores: [
       '.agents/**',
       '.private-vault/**',
-      'shared/data/generated/**',
       '.content-sync/**',
-      '.output/**',
-      '.nuxt/**',
-      'dist/**',
-      'infra/**'
+      '.turbo/**',
+      '**/node_modules/**',
+      '**/.nuxt/**',
+      '**/.output/**',
+      '**/dist/**',
+      'infrastructure/**',
+      'docs/**'
     ]
+  },
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
+  {
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        ...globals.node
+      }
+    }
+  },
+  {
+    files: ['**/*.vue'],
+    languageOptions: {
+      parser: vueParser,
+      parserOptions: {
+        parser: tseslint.parser,
+        sourceType: 'module'
+      }
+    },
+    rules: {
+      'no-undef': 'off',
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }]
+    }
   },
   {
     rules: {
-      'vue/multi-word-component-names': 'off',
-      'vue/no-v-html': 'off',
-      'vue/html-self-closing': 'off'
+      '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }]
     }
   }
 )

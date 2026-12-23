@@ -1,0 +1,25 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "bytesbit-ctf-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-23",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  },
+  "d1_databases": [
+    {
+      "binding": "CTF_DB",
+      "database_name": "bytesbit-ctf-db",
+      "database_id": "REPLACE_WITH_CTF_D1_DATABASE_ID",
+      "migrations_dir": "./migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "CTF_SESSION_KV",
+      "id": "REPLACE_WITH_CTF_KV_NAMESPACE_ID"
+    }
+  ]
+}

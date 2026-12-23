@@ -1,0 +1,24 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://ctftime.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self';
+  # Enable HSTS only after confirming HTTPS works on bytesbit.tech and all subdomains:
+  # Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+
+/api/auth/*
+  Cache-Control: private, no-store, max-age=0
+  Pragma: no-cache
+  Vary: Cookie
+
+/api/vault/*
+  Cache-Control: private, no-store, max-age=0
+  Pragma: no-cache
+  Vary: Cookie
+
+/vault/*
+  X-Robots-Tag: noindex, nofollow
+
+/login
+  X-Robots-Tag: noindex, nofollow

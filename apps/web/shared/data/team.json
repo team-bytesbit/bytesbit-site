@@ -1,0 +1,69 @@
+{
+  "name": "Bit Bytes",
+  "alias": "bit_bytes",
+  "domain": "bytesbit.tech",
+  "country": "BD",
+  "countryName": "Bangladesh",
+  "timezone": "Asia/Dhaka (UTC+6)",
+  "ctftimeId": 457983,
+  "ctftimeUrl": "https://ctftime.org/team/457983",
+  "githubOrg": "https://github.com/team-bytesbit",
+  "tagline": "LEARN · EXPLOIT · DOCUMENT · REPEAT",
+  "taglineBn": "নিয়মিত শেখা, শৃঙ্খলাবদ্ধ চর্চা এবং নৈতিক সিকিউরিটি গবেষণা।",
+  "email": "team@bytesbit.tech",
+  "members": [
+    {
+      "number": "01",
+      "handle": "shahjabir",
+      "role": "Captain / Coordinator",
+      "specialties": "Web / Scripting / Source Review",
+      "status": "Active",
+      "isLead": true,
+      "ctftime": true,
+      "focus": ["Web", "Scripting / PPC", "Source Review"],
+      "bio": "Co-founder of Bit Bytes leading web security research, automation tooling, and private team documentation."
+    },
+    {
+      "number": "02",
+      "handle": "emranhossainx1",
+      "role": "Core Operator",
+      "specialties": "Core CTF / Research",
+      "status": "Active",
+      "isLead": false,
+      "ctftime": true,
+      "focus": ["Core CTF", "Analysis", "Collaboration"],
+      "bio": "Co-founder of Bit Bytes building core offensive and defensive mastery across Jeopardy CTF categories."
+    },
+    {
+      "number": "03",
+      "handle": "OPEN_SLOT",
+      "role": "Recruiting / Pending",
+      "specialties": "Rev / Pwn / Forensics / Crypto",
+      "status": "Open",
+      "isLead": false,
+      "ctftime": false,
+      "focus": ["Rev / Pwn", "Forensics / OSINT", "Crypto"],
+      "bio": "Reserved for our 3rd core member. Our training workflow is built around a focused 3-player squad."
+    }
+  ],
+  "rotatingRoles": [
+    {
+      "index": "01",
+      "title": "Captain / Coordinator",
+      "cycle": "3-MONTH ROTATION",
+      "summary": "Event registration, timeline control, challenge assignment, and submission tracking."
+    },
+    {
+      "index": "02",
+      "title": "Scribe / Docs Lead",
+      "cycle": "3-MONTH ROTATION",
+      "summary": "Maintaining private vault notes, challenge tracker updates, and post-CTF retrospectives."
+    },
+    {
+      "index": "03",
+      "title": "Tooling / Infra Lead",
+      "cycle": "3-MONTH ROTATION",
+      "summary": "Shared lab VMs, exploit templates, Cloudflare Workers/D1/R2/KV ops, and security hygiene."
+    }
+  ]
+}

@@ -1,72 +1,79 @@
-# BIT BYTES (`bytesbit.tech`)
+# BIT BYTES — Monorepo (`bytesbit.tech`)
 
-Official multi-page website and **private authenticated Obsidian Vault** for the **Bit Bytes** CTF team (Bangladesh · [CTFtime #457983](https://ctftime.org/team/457983)), built with:
+Unified **pnpm workspaces + Turborepo** monorepo for the **Bit Bytes** CTF team (Bangladesh · [CTFtime #457983](https://ctftime.org/team/457983)).
 
-- **Frontend:** Nuxt 4 (`app/` directory structure) + Tailwind CSS (sharp monochrome + crimson design inspired by [hackratic.vercel.app](https://hackratic.vercel.app/), multi-page architecture)
-- **Backend API:** Hono.js mounted via Nitro (`server/app.ts` + `server/api/[...].ts`)
-- **Edge Storage (Cloudflare):**
-  - **D1 (`DB`):** Users (PBKDF2-SHA256 salted hashes), private note metadata/search index, and audit logs
-  - **R2 (`VAULT_BUCKET`):** Private compiled Obsidian notes (never publicly accessible, never bundled into `dist/`)
-  - **KV (`SESSION_KV`):** Hashed session tokens (`HttpOnly; SameSite=Lax; Secure` cookies) & login rate limiting
-  - _(Note: Cloudflare does not have a "k2" product — `KV` + `R2` + `D1` cover everything needed.)_
+## Architecture
 
-## Pages
+```text
+apps/
+├── web/              # Public Nuxt 4 site + private vault reader (bytesbit.tech)
+├── admin/            # Independent Nuxt 4 admin dashboard (admin.bytesbit.tech)
+└── api/              # Standalone Hono Cloudflare Worker (api.bytesbit.tech) — D1, R2, KV
 
-| Route              | Access             | Purpose                                                   |
-| ------------------ | ------------------ | --------------------------------------------------------- |
-| `/`                | Public             | Full-screen tactical hero + multi-page directory          |
-| `/about`           | Public             | Mission, ethics & legal disclaimer                        |
-| `/members`         | Public             | `#01`–`#03` roster & rotating team responsibilities       |
-| `/stats`           | Public             | Live CTFtime `#457983` stats via Hono `/api/ctftime/team` |
-| `/events`          | Public             | Future post-CTF results & public writeups                 |
-| `/contact`         | Public             | Email, GitHub, and CTFtime channels                       |
-| `/login`           | Public             | Private team vault sign-in (no open registration)         |
-| `/vault`           | **Private (Auth)** | Private Obsidian vault index & D1 search                  |
-| `/vault/[...slug]` | **Private (Auth)** | Private note reader streaming from R2                     |
+packages/
+├── types/            # @bytesbit/types — shared domain contracts
+├── schemas/          # @bytesbit/schemas — shared Zod validators & slug checks
+├── markdown/         # @bytesbit/markdown — strict sanitize-html allowlist sanitizer
+├── auth/             # @bytesbit/auth — Web Crypto PBKDF2-SHA256 (100k cap + pepper)
+├── design-tokens/    # @bytesbit/design-tokens — colors, typography, Tailwind preset
+└── api-client/       # @bytesbit/api-client — typed fetch client for web & admin
 
-## Security Guarantee
+infrastructure/
+└── terraform/        # Cloudflare D1, R2, KV, Pages & DNS IaC
 
-- **Zero private notes in `dist/`:** `scripts/sync-content.mjs` outputs strictly to `.private-vault/` (gitignored). `/vault/**` and `/login` are configured with `ssr: false, prerender: false`.
-- **Constant-time verification & Web Crypto:** Passwords use PBKDF2-SHA256 (100k iterations, random 16-byte salt). Session tokens are stored **SHA-256 hashed** in KV. `VAULT_SYNC_TOKEN` is checked in constant time.
-- **Make your GitHub notes repo private:** Ensure `github.com/team-bytesbit/ctf-roadmap` is set to **Private** on GitHub so raw Markdown notes are never publicly readable.
+scripts/
+├── sync-content.mjs  # Compiles & sanitizes Obsidian notes -> .private-vault/ (gitignored)
+├── push-vault.mjs    # Atomic snapshot sync (/start -> /chunk -> /publish)
+└── create-user.mjs   # Secure no-echo interactive user provisioning SQL generator
+```
 
-## Quick Setup (Cloudflare D1, R2, KV)
+> **Future Stage F apps (planned, isolated):** `apps/ctf-web`, `apps/ctf-api` (separate D1 database), and `apps/challenge-runner` (isolated container/VM host).
 
-1. Provision resources (via `wrangler` or `infra/terraform/`):
-   ```bash
-   npx wrangler d1 create bytesbit-vault-db
-   npx wrangler r2 bucket create bytesbit-private-vault
-   npx wrangler kv namespace create SESSION_KV
-   ```
-2. Update `database_id` and `id` in `wrangler.jsonc`.
-3. Apply the D1 schema:
-   ```bash
-   npx wrangler d1 migrations apply bytesbit-vault-db --remote
-   ```
-4. Set the private sync secret (used only by `vault:push`):
-   ```bash
-   npx wrangler pages secret put VAULT_SYNC_TOKEN --project-name=bytesbit-site
-   ```
-5. Provision a team member account (generates salted PBKDF2-SHA256 SQL — no plaintext passwords stored in git):
-   ```bash
-   pnpm run user:sql shahjabir "Shah Jabir" "YOUR_STRONG_PASSWORD" admin
-   # Run the output SQL via:
-   npx wrangler d1 execute bytesbit-vault-db --remote --command "<SQL>"
-   ```
-6. Compile & push private Obsidian notes from `D:\Note\CTF-Guide` into D1 + R2:
-   ```bash
-   pnpm run vault:build
-   VAULT_SYNC_TOKEN="your-secret" pnpm run vault:push
-   ```
+## Quick Start
 
-## Local Scripts
+```bash
+pnpm install
 
-| Command                 | Description                                                         |
-| ----------------------- | ------------------------------------------------------------------- |
-| `pnpm run dev`          | Starts Nuxt 4 + Hono dev server on `http://localhost:3000`          |
-| `pnpm run build`        | Builds public pages + Cloudflare Pages Hono Worker (`dist/`)        |
-| `pnpm run vault:build`  | Compiles private Obsidian notes into `.private-vault/` (gitignored) |
-| `pnpm run vault:push`   | Uploads `.private-vault/bundle.json` securely to `/api/vault/sync`  |
-| `pnpm run user:sql`     | Generates a PBKDF2-SHA256 SQL `INSERT` for a vault member           |
-| `pnpm run lint`         | Runs ESLint across app, server, and scripts                         |
-| `pnpm run format:check` | Checks formatting with Prettier                                     |
+# Run individual apps
+pnpm run dev:api      # Hono Worker on http://127.0.0.1:8787
+pnpm run dev:web      # Public Nuxt 4 site on http://localhost:3000
+pnpm run dev:admin    # Admin dashboard on http://localhost:3001
+
+# Full monorepo verification
+pnpm run lint
+pnpm run format:check
+pnpm run typecheck
+pnpm run test
+pnpm run build        # Turborepo build across all apps
+```
+
+## Documentation
+
+Full technical documentation lives in [`docs/`](docs/README.md):
+
+- [Architecture & System Design](docs/architecture/system-design.md)
+- [Features & API Reference](docs/features/features-and-api.md)
+- [Security Model & Hardening](docs/security/security-model.md)
+- [Cloudflare Deployment Guide](docs/deployment/cloudflare-deployment.md)
+- [Local Development Guide](docs/development/local-development.md)
+- [Architecture Decisions (ADR)](docs/decisions/adr-summary.md)
+
+## Security Highlights
+
+- **Private Vault Isolation:** Zero Obsidian notes are bundled into `apps/web/dist` or `apps/admin/dist`.
+- **Stored XSS Protection:** Strict `sanitize-html` allowlist applied both at build time and server-side on sync write + read.
+- **Deletion-Aware Snapshot Sync:** Atomic `start → chunk → publish` cleans up deleted/renamed notes & obsolete R2 objects only after complete upload.
+- **Workers-Safe Password Hashing:** Versioned PBKDF2-SHA256 capped at Cloudflare Workers' `100,000` iteration limit + optional HMAC-SHA256 `PASSWORD_PEPPER` secret with auto-upgrade on login.
+- **Immediate Session Revocation:** KV sessions revalidate live `is_active`, `role`, and `session_version` from D1 on every request; RBAC enforced server-side on `/api/admin/*`.
+- **Private Cache Controls:** `Cache-Control: private, no-store, max-age=0`, `Pragma: no-cache`, and `Vary: Cookie` on all `/api/auth/*`, `/api/vault/*`, and `/api/admin/*` responses.
+
+## Deployment Configuration (Deferred — P0.1)
+
+Production GitHub Actions secrets (`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`) are intentionally not configured yet. When ready:
+
+1. Provision D1, R2, and KV and fill IDs in `apps/api/wrangler.jsonc`.
+2. Apply migrations: `npx wrangler d1 migrations apply bytesbit-vault-db --remote --config apps/api/wrangler.jsonc`.
+3. Set secrets: `VAULT_SYNC_TOKEN` and optional `PASSWORD_PEPPER` on `@bytesbit/api`.
+4. Provision first admin user via `pnpm run user:sql shahjabir "Shah Jabir" admin` (no-echo prompt).
+5. Compile & push vault: `pnpm run vault:build && VAULT_SYNC_TOKEN="..." pnpm run vault:push`.
+6. Add `CLOUDFLARE_API_TOKEN` & `CLOUDFLARE_ACCOUNT_ID` to GitHub Actions Secrets.

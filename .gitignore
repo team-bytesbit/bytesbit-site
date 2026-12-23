@@ -1,17 +1,19 @@
-# Nuxt build outputs
+# Dependencies & Turborepo
+node_modules
+.turbo
+.data
+
+# Build outputs
 .output
 .nuxt
 .nitro
 .cache
 dist
-node_modules
 
 # Private vault compiled bundle & local Wrangler secrets (NEVER commit!)
 .private-vault/
 .dev.vars
-shared/data/generated/
 .content-sync/
-.data/
 
 # Env & logs
 .env
@@ -21,10 +23,10 @@ shared/data/generated/
 npm-debug.log*
 
 # Terraform local state
-infra/terraform/.terraform/
-infra/terraform/*.tfstate
-infra/terraform/*.tfstate.*
-infra/terraform/terraform.tfvars
+infrastructure/terraform/.terraform/
+infrastructure/terraform/*.tfstate
+infrastructure/terraform/*.tfstate.*
+infrastructure/terraform/terraform.tfvars
 
 # OS & editor
 .DS_Store
@@ -32,6 +34,6 @@ Thumbs.db
 .vscode/
 .idea/
 
-
-# AI agent skills
+# AI agents skill & docs
 .agents/
+docs/ai_instruction/

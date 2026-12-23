@@ -1,0 +1,24 @@
+{
+  "name": "@bytesbit/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@bytesbit/auth": "workspace:*",
+    "@bytesbit/markdown": "workspace:*",
+    "@bytesbit/schemas": "workspace:*",
+    "@bytesbit/types": "workspace:*",
+    "hono": "^5.0.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

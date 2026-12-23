@@ -1,13 +1,15 @@
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
 import { marked } from 'marked'
 import hljs from 'highlight.js'
+import sanitizeHtml from 'sanitize-html'
 
 const ROOT_DIR = process.cwd()
 const DEFAULT_LOCAL_VAULT = 'D:\\Note\\CTF-Guide'
 const CI_VAULT = path.join(ROOT_DIR, '.content-sync', 'ctf-roadmap')
-// IMPORTANT: Compiled private notes go to `.private-vault/` (gitignored, NEVER bundled in public dist/)
+// IMPORTANT: Compiled private notes go to `.private-vault/` (gitignored, NEVER bundled in dist/)
 const OUTPUT_DIR = path.join(ROOT_DIR, '.private-vault')
 
 const SECTION_LABELS = {
@@ -31,6 +33,122 @@ const CALLOUT_META = {
   warning: { icon: 'WARN', defaultTitle: 'Warning' },
   caution: { icon: 'ALERT', defaultTitle: 'Caution' },
   important: { icon: 'IMP', defaultTitle: 'Important' }
+}
+
+function sanitizeCompiledHtml(dirty) {
+  return sanitizeHtml(dirty, {
+    allowedTags: [
+      'h1',
+      'h2',
+      'h3',
+      'h4',
+      'h5',
+      'h6',
+      'p',
+      'br',
+      'hr',
+      'blockquote',
+      'pre',
+      'code',
+      'ul',
+      'ol',
+      'li',
+      'strong',
+      'b',
+      'em',
+      'i',
+      'del',
+      's',
+      'u',
+      'a',
+      'img',
+      'table',
+      'thead',
+      'tbody',
+      'tfoot',
+      'tr',
+      'th',
+      'td',
+      'div',
+      'span',
+      'input'
+    ],
+    allowedAttributes: {
+      a: ['href', 'title', 'target', 'rel'],
+      img: ['src', 'alt', 'title', 'width', 'height', 'loading'],
+      h1: ['id'],
+      h2: ['id'],
+      h3: ['id'],
+      h4: ['id'],
+      h5: ['id'],
+      h6: ['id'],
+      div: ['class'],
+      span: ['class', 'title'],
+      code: ['class'],
+      th: ['align'],
+      td: ['align'],
+      input: ['type', 'checked', 'disabled']
+    },
+    allowedClasses: {
+      div: [
+        'ctf-callout',
+        'ctf-callout-tip',
+        'ctf-callout-note',
+        'ctf-callout-info',
+        'ctf-callout-warning',
+        'ctf-callout-caution',
+        'ctf-callout-important',
+        'ctf-callout-title',
+        'ctf-callout-body',
+        'table-wrapper',
+        'relative',
+        'my-5',
+        'absolute',
+        'right-3',
+        'top-2.5',
+        'select-none'
+      ],
+      span: [
+        'ctf-callout-badge',
+        'wikilink-missing',
+        'text-[10px]',
+        'font-mono',
+        'uppercase',
+        'tracking-[0.2em]',
+        'text-zinc-500',
+        /^hljs(-[a-z0-9_-]+)?$/i
+      ],
+      code: [/^hljs(-[a-z0-9_-]+)?$/i, /^language-[a-z0-9_+-]+$/i]
+    },
+    allowedSchemes: ['http', 'https', 'mailto'],
+    allowedSchemesByTag: {
+      a: ['http', 'https', 'mailto'],
+      img: ['http', 'https']
+    },
+    allowProtocolRelative: false,
+    disallowedTagsMode: 'discard',
+    enforceHtmlBoundary: true,
+    transformTags: {
+      input: (_tag, attribs) => {
+        if ((attribs.type || '').toLowerCase() !== 'checkbox') {
+          return { tagName: 'span', attribs: {} }
+        }
+        const safe = { type: 'checkbox', disabled: 'disabled' }
+        if (attribs.checked !== undefined) safe.checked = 'checked'
+        return { tagName: 'input', attribs: safe }
+      },
+      a: (_tag, attribs) => {
+        const href = (attribs.href || '').trim()
+        const safe = { href }
+        if (attribs.title) safe.title = attribs.title
+        if (/^https?:\/\//i.test(href)) {
+          safe.target = '_blank'
+          safe.rel = 'noopener noreferrer nofollow'
+        }
+        return { tagName: 'a', attribs: safe }
+      }
+    }
+  })
 }
 
 function resolveVaultDir() {
@@ -139,7 +257,6 @@ function transformWikiLinks(md, nameToSlug) {
         return `<span class="wikilink-missing" title="Unresolved note: ${escapeHtml(rawTarget)}">${escapeHtml(label)}</span>`
       }
       const anchor = hashPart ? `#${slugifySegment(hashPart)}` : ''
-      // Private vault route — never public /guide/
       return `[${label}](/vault/${slug}${anchor})`
     }
   )
@@ -187,9 +304,13 @@ function main() {
     process.exit(1)
   }
 
+  // Clean previous build output so deleted notes don't linger in .private-vault/notes/
+  fs.rmSync(OUTPUT_DIR, { recursive: true, force: true })
   fs.mkdirSync(path.join(OUTPUT_DIR, 'notes'), { recursive: true })
+
   const files = walkMarkdownFiles(vaultDir).sort((a, b) => a.relPath.localeCompare(b.relPath))
   const nameToSlug = new Map()
+  const seenSlugs = new Set()
 
   const prepared = files.map((file) => {
     const raw = fs.readFileSync(file.fullPath, 'utf8')
@@ -197,6 +318,12 @@ function main() {
     const parts = file.relPath.split('/')
     const slugParts = parts.map((p) => slugifySegment(p))
     const slug = slugParts.join('/')
+    if (seenSlugs.has(slug)) {
+      console.error(`[vault-build] Duplicate slug detected: "${slug}" (${file.relPath})`)
+      process.exit(1)
+    }
+    seenSlugs.add(slug)
+
     const baseName = path.basename(file.relPath, '.md')
     const sectionKey = slugParts.length > 1 ? slugParts[0] : '00-home'
 
@@ -225,7 +352,9 @@ function main() {
 
     const toc = []
     const renderer = buildRenderer(toc)
-    const html = marked.parse(md, { renderer, gfm: true, breaks: false })
+    const rawHtml = marked.parse(md, { renderer, gfm: true, breaks: false })
+    // Sanitize final HTML strictly before saving (defense-in-depth #1)
+    const html = sanitizeCompiledHtml(rawHtml)
 
     const plainText = stripMarkdown(doc.rawContent)
     const wordCount = plainText ? plainText.split(/\s+/).length : 0
@@ -242,7 +371,6 @@ function main() {
 
     const notePayload = {
       slug: doc.slug,
-      r2Key: `notes/${doc.slug}.json`,
       title: doc.title,
       sectionKey: doc.sectionKey,
       sectionTitle: sectionMeta.title,
@@ -264,18 +392,24 @@ function main() {
     bundleNotes.push(notePayload)
   })
 
+  const manifestHash = crypto
+    .createHash('sha256')
+    .update(JSON.stringify(bundleNotes.map((n) => ({ slug: n.slug, htmlLen: n.html.length }))))
+    .digest('hex')
+
   fs.writeFileSync(
     path.join(OUTPUT_DIR, 'bundle.json'),
     JSON.stringify({
       generatedAt: new Date().toISOString(),
       source: path.basename(vaultDir),
+      manifestHash,
       totalNotes: bundleNotes.length,
       notes: bundleNotes
     })
   )
 
   console.log(
-    `[vault-build] Compiled ${bundleNotes.length} PRIVATE notes -> .private-vault/ (gitignored & NEVER bundled in dist/)`
+    `[vault-build] Compiled & sanitized ${bundleNotes.length} PRIVATE notes (manifest ${manifestHash.slice(0, 12)}) -> .private-vault/`
   )
 }
 

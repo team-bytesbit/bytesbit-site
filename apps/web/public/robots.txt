@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /vault
+Disallow: /vault/
+Disallow: /login
+Disallow: /api/
+
+Sitemap: https://bytesbit.tech/sitemap.xml

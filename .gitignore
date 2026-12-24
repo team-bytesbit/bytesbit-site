@@ -9,6 +9,7 @@ node_modules
 .nitro
 .cache
 dist
+.wrangler/
 
 # Private vault compiled bundle & local Wrangler secrets (NEVER commit!)
 .private-vault/
